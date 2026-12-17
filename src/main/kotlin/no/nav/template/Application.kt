@@ -204,9 +204,6 @@ class Application(
     fun start() {
         try {
             log.info { "Starting in cluster $cluster" }
-            File("/tmp/hello").writeText("I am in distroless test")
-            File("/tmp/hello2").writeText("I am in distroless test 2")
-            File("/tmp/hello3").writeText("I am in distroless test 3")
             apiServer(8080).start()
         } catch (e: Exception) {
             log.error(e) { "Failed to start server: " + e.printStackTrace() }
@@ -233,9 +230,7 @@ class Application(
         // .header("User-Agent", "okhttp/4.12.0") // Manually replicate the UA
         // .header("traceparent", "00-f9469af424547e8943e13ef3bf3ce373-80b748275162777d-01")
 
-        File("/tmp/callModia").writeText(request.toMessage())
         val response = client(request)
-        File("/tmp/responseModia").writeText(response.toMessage())
         return response.toMessage().replace("\n", "<br>")
     }
 }
